@@ -179,7 +179,7 @@
 <div class="pb-tg" data-group="trust" role="group" aria-label="Sort by"><button type="button" data-v="trust_pct" aria-pressed="true">Sort by trust</button><button type="button" data-v="reach_offline_pct" aria-pressed="false">Sort by offline reach</button><button type="button" data-v="reach_online_pct" aria-pressed="false">Sort by online reach</button></div>
 <div class="pb-leg"><span><i style="background:#002147"></i>Trust, 2020–26</span><span><i style="background:#9e2f5e"></i>Weekly reach offline</span><span><i style="background:#4f7db3"></i>Weekly reach online</span></div>
 </div>
-<p class="pb-sub">Share who trust each brand's news each year from 2020, and share who used it for news in the past week offline (TV, radio, print) and online. Reuters Institute Digital News Report 2020–2026; reach is for 2026. Swiss and Belgian figures are within each language region. Offline is VRT 1 for VRT and La Une for RTBF; France online is franceinfo. Reach columns overlap and should not be added.</p>
+<p class="pb-sub">Share who trust each brand's news each year from 2020 (all lines share one scale, from 20% to 90%), and share who used it for news in the past week offline (TV, radio, print) and online. Reuters Institute Digital News Report 2020–2026; reach is for 2026. Swiss and Belgian figures are within each language region. Offline is VRT 1 for VRT and La Une for RTBF; France online is franceinfo. Reach columns overlap and should not be added.</p>
 <div class="pb-box" data-draw="trust" data-source="dnr" style="min-height:900px"></div>
 </section>
 <section id="direction">
@@ -341,7 +341,8 @@ dash.draw('trust',box=>{const data=rows('dnr',box);if(!data)return;
  row.select('.nm2').attr('x',wide?28:0).attr('y',wide?38:0).style('font-size','11px').style('fill','#62666e').style('display',wide?null:'none').text(d=>{const t=d.brand.match(/\((.*)\)/);const s=d.c+(t?' · '+t[1]:'');return s.length>42?s.slice(0,41)+'…':s});
  const hist=d=>[2020,2021,2022,2023,2024,2025,2026].map(y=>[y,y===2026?d.trust_pct:d['trust_'+y]]).filter(p=>p[1]!==''&&p[1]!=null).map(p=>[p[0],+p[1]]);
  row.select('.sp').each(function(d){const g=d3.select(this);g.selectAll('*').remove();const h=hist(d);if(!h.length)return;
-  const e=d3.extent(h,p=>p[1]),mid=(e[0]+e[1])/2,lw=wide?32:31,fs=wide?'12px':'11px',sx=d3.scaleLinear([2020,2026],[L+lw,L+TW-lw-DW]),sy=d3.scaleLinear([mid-11,mid+11],[BY+23,BY-9]);
+  const lw=wide?32:31,fs=wide?'12px':'11px',sx=d3.scaleLinear([2020,2026],[L+lw,L+TW-lw-DW]),sy=d3.scaleLinear([20,90],wide?[BY+26,BY-12]:[BY+26,BY-9]);
+  g.append('path').attr('d',d3.area().x(p=>sx(p[0])).y0(sy(20)).y1(p=>sy(p[1]))(h)).attr('fill','#4f7db3').attr('fill-opacity',.14);
   g.append('path').attr('d',d3.line(p=>sx(p[0]),p=>sy(p[1]))(h)).attr('fill','none').attr('stroke','#002147').attr('stroke-width',1.75).attr('stroke-linejoin','round').attr('stroke-linecap','round');
   g.selectAll('circle').data(h).join('circle').attr('cx',p=>sx(p[0])).attr('cy',p=>sy(p[1])).attr('r',p=>p===h[0]||p[0]===2026?3.25:0).attr('fill','#002147');
   [h[0],h[h.length-1]].forEach((z,j)=>g.append('text').attr('x',sx(z[0])+(j?6:-6)).attr('y',sy(z[1])+4).attr('text-anchor',j?'start':'end').style('font-size',fs).style('font-weight',600).style('fill','#222429').text(z[1]+'%'));
