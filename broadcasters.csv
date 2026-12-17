@@ -2,7 +2,7 @@ country,organisation,year,total_eur_m,public_eur_m,public_pct,data_quality,basis
 UK,BBC (incl. World Service; funds S4C),2025/26,6957,4686,67,Reported,"Group income. Public = licence fee £3,879m + FCDO grant £137m. World Service cost ~£400m is approximate (converted from GBP)"
 Ireland,RTÉ,2025,383,225,59,Reported,Annual report
 Ireland,TG4,2025,64,60,94,Partly estimated,Exchequer 60.0 incl. capital; commercial income estimated at ~4
-France,France Télévisions,2025,2950,2506,85,Partly estimated,Public allocation 2506 (finance law 2025); own income ~444 estimated
+France,France Télévisions,2025,3063,2506,82,Reported,"Turnover 3,062.7; public resources 2,505.8 (2025 annual report)"
 France,Radio France,2025,735,652,89,Partly estimated,Public 652.1 (Cour des comptes); own income 83 is budgeted
 France,Arte France + INA,2025,458,403,88,Partly estimated,Public allocations 298.1 + 105.0 (finance law 2025); INA own income estimated
 France,France Médias Monde,2025,319,304,95,Partly estimated,Public 303.9 (Cour des comptes); own income ~15 budgeted
@@ -13,7 +13,7 @@ Germany,ARD (nine regional broadcasters),2025,7214,6070,84,Reported,Consolidated
 Germany,ZDF,2025,2632,2230,85,Reported,Own accounts; contribution share per Beitragsservice annual report 2025
 Germany,Deutschlandradio,2025,287,255,89,Reported,Contribution share per Beitragsservice annual report 2025
 Germany,Deutsche Welle,2025,426,426,100,Budgeted,Federal grant in 2025 draft budget
-Italy,RAI,2025,2700,1800,67,Reported,"Group revenue and licence income as reported by press, rounded"
+Italy,RAI,2025,2810,1860,66,Reported,"Group revenue 2,810 and licence income ~1,860 (up 0.5% on 2024), as reported by press from RAI's 2025 accounts"
 Poland,TVP,2025,908,513,56,Reported,"Total income 3,850; public = state grants 1,760 (1,650 from the culture ministry) + licence payments via KRRiT 416, incl. 27 for earlier years (converted from PLN)"
 Poland,Polskie Radio,2025,101,84,83,Partly estimated,Public = state grant 208 + licence 148 as reported (converted from PLN); total income not in the source and estimated
 Poland,17 regional public radios,2025,87,79,91,Estimated,Derived from the KRRiT licence split and ministry grant totals (converted from PLN)
