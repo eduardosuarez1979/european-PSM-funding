@@ -1,4 +1,4 @@
-# How 12 European countries fund public broadcasting
+# How 16 European countries fund public broadcasting
 
 Interactive overview of the budgets, funding models, audience trust and political threats to funding of public service media in Belgium, Denmark, Finland, France, Germany, Ireland, Italy, Poland, Spain, Sweden, Switzerland and the UK. Figures are for the latest available year (mostly 2025), as of December 2026.
 
