@@ -325,7 +325,7 @@ dash.draw('models',tb=>{const g=dash.data('countries');if(g.status!=='ok'){tb.re
 dash.draw('direction',tb=>{const g=dash.data('countries');if(g.status!=='ok'){tb.replaceChildren();return}tb.replaceChildren(...g.data.map(r=>{const tr=el('tr');tr.tabIndex=0;tr.onclick=e=>{if(!e.target.closest('a'))tr.classList.toggle('pb-open')};tr.onkeydown=e=>{if(e.target===tr&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tr.classList.toggle('pb-open')}};['country','direction','events'].forEach((c,i)=>{const td=el('td');if(!i)td.append(flag(r.country));td.append(document.createTextNode(r[c]));if(i===2){const a=link(r.source_label,r.source_url);if(a)td.append(a)}tr.append(td)});return tr}))});
 dash.draw('trust',box=>{const data=rows('dnr',box);if(!data)return;
  const [svg,tip]=svgIn(box),W=box.clientWidth||700,wide=W>=680,k=state.trust;
- const L=wide?270:0,GAP=wide?26:10,DW=wide?34:0,TW=(W-L-GAP*2)*(wide?.25:.38)+DW,CW=(W-L-GAP*2-TW)/2,X=i=>i?L+TW+GAP+(i-1)*(CW+GAP):L,RH=wide?52:70,TOP=0,BY=wide?18:38;
+ const L=wide?270:0,GAP=wide?26:10,DW=wide?34:0,TW=(W-L-GAP*2)*(wide?.25:.395)+DW,CW=(W-L-GAP*2-TW)/2,X=i=>i?L+TW+GAP+(i-1)*(CW+GAP):L,RH=wide?52:80,TOP=0,BY=wide?18:47;
  const D=data.map(r=>({...r,c:r.country})).sort((a,b)=>(b[k]===''||b[k]==null?-1:+b[k])-(a[k]===''||a[k]==null?-1:+a[k]));
  const keys=[['trust_pct','Trust, 2020–26','#002147'],['reach_offline_pct','Offline reach','#9e2f5e'],['reach_online_pct','Online reach','#4f7db3']];
  const x=d3.scaleLinear([0,100],[0,CW-38]);
@@ -341,7 +341,7 @@ dash.draw('trust',box=>{const data=rows('dnr',box);if(!data)return;
  row.select('.nm2').attr('x',wide?28:0).attr('y',wide?38:0).style('font-size','11px').style('fill','#62666e').style('display',wide?null:'none').text(d=>{const t=d.brand.match(/\((.*)\)/);const s=d.c+(t?' · '+t[1]:'');return s.length>42?s.slice(0,41)+'…':s});
  const hist=d=>[2020,2021,2022,2023,2024,2025,2026].map(y=>[y,y===2026?d.trust_pct:d['trust_'+y]]).filter(p=>p[1]!==''&&p[1]!=null).map(p=>[p[0],+p[1]]);
  row.select('.sp').each(function(d){const g=d3.select(this);g.selectAll('*').remove();const h=hist(d);if(!h.length)return;
-  const e=d3.extent(h,p=>p[1]),mid=(e[0]+e[1])/2,lw=wide?32:28,fs=wide?'12px':'11px',sx=d3.scaleLinear([2020,2026],[L+lw,L+TW-lw-DW]),sy=d3.scaleLinear([mid-11,mid+11],[BY+23,BY-9]);
+  const e=d3.extent(h,p=>p[1]),mid=(e[0]+e[1])/2,lw=wide?32:31,fs=wide?'12px':'11px',sx=d3.scaleLinear([2020,2026],[L+lw,L+TW-lw-DW]),sy=d3.scaleLinear([mid-11,mid+11],[BY+23,BY-9]);
   g.append('path').attr('d',d3.line(p=>sx(p[0]),p=>sy(p[1]))(h)).attr('fill','none').attr('stroke','#002147').attr('stroke-width',1.75).attr('stroke-linejoin','round').attr('stroke-linecap','round');
   g.selectAll('circle').data(h).join('circle').attr('cx',p=>sx(p[0])).attr('cy',p=>sy(p[1])).attr('r',p=>p===h[0]||p[0]===2026?3.25:0).attr('fill','#002147');
   [h[0],h[h.length-1]].forEach((z,j)=>g.append('text').attr('x',sx(z[0])+(j?6:-6)).attr('y',sy(z[1])+4).attr('text-anchor',j?'start':'end').style('font-size',fs).style('font-weight',600).style('fill','#222429').text(z[1]+'%'));
