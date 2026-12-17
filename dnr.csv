@@ -1,19 +1,19 @@
-country,brand,trust_pct,distrust_pct,reach_offline_pct,reach_online_pct
-UK,BBC News,59,24,48,45
-Ireland,RTÉ News,71,15,54,37
-France,France Télévisions (online: franceinfo),58,17,33,11
-Spain,RTVE,52,27,30,12
-Spain,Regional public TV/radio (all),,,17,10
-Germany,ARD (Tagesschau),65,19,38,20
-Germany,ZDF (heute),65,19,31,10
-Italy,RAI,56,22,38,11
-Poland,TVP,35,31,25,13
-Switzerland,SRF (German-speaking),76,11,57,32
-Switzerland,RTS (French-speaking),72,10,63,35
-Belgium,VRT (Flanders; offline: VRT 1),79,8,35,40
-Belgium,RTBF (French-speaking; offline: La Une),66,10,37,28
-Sweden,SVT,78,13,52,42
-Sweden,Sveriges Radio,78,12,35,15
-Denmark,DR,83,6,60,47
-Denmark,TV 2 regional stations,82,6,28,18
-Finland,Yle,83,10,64,43
+country,brand,trust_pct,distrust_pct,reach_offline_pct,reach_online_pct,trust_2021,trust_2022,trust_2023,trust_2024,trust_2025
+UK,BBC News,59,24,48,45,62,55,61,62,60
+Ireland,RTÉ News,71,15,54,37,78,74,71,72,72
+France,France Télévisions (online: franceinfo),58,17,33,11,62,53,57,60,58
+Spain,RTVE,52,27,30,12,48,43,48,53,48
+Spain,Regional public TV/radio (all),,,17,10,,,,,
+Germany,ARD (Tagesschau),65,19,38,20,70,67,62,64,65
+Germany,ZDF (heute),65,19,31,10,68,66,60,62,63
+Italy,RAI,56,22,38,11,67,55,63,58,58
+Poland,TVP,35,31,25,13,36,24,28,29,33
+Switzerland,SRF (German-speaking),76,11,57,32,77,73,73,72,76
+Switzerland,RTS (French-speaking),72,10,63,35,76,68,71,73,72
+Belgium,VRT (Flanders; offline: VRT 1),79,8,35,40,81,77,76,79,79
+Belgium,RTBF (French-speaking; offline: La Une),66,10,37,28,74,68,68,65,67
+Sweden,SVT,78,13,52,42,77,76,75,77,76
+Sweden,Sveriges Radio,78,12,35,15,76,75,75,77,76
+Denmark,DR,83,6,60,47,84,81,83,84,85
+Denmark,TV 2 regional stations,82,6,28,18,,,,,81
+Finland,Yle,83,10,64,43,85,84,87,85,83
