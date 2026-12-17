@@ -374,7 +374,29 @@ dash.draw('trust',box=>{const data=rows('dnr',box);if(!data)return;
 });
 const PSM={UK:[-2,18,3,-36],Ireland:[22],France:[-9,3,7,-27],Spain:[6,40,0,-21],Germany:[10,47,13,-43],Italy:[-3,-20,3,10],Poland:[0],Switzerland:[28],Belgium:[12],Sweden:[39],Denmark:[40],Finland:[41,63,51,18]};
 const sg=n=>n>0?'+'+n:n<0?'−'+(-n):'0';
+function effect4(box){const [svg,tip]=svgIn(box),W=box.clientWidth,k=+state.effect,L=176,RH=46,CW=(W-L)/4;
+ const D=Object.entries(PSM).map(([c,v])=>({c,all:v})).sort((a,b)=>(b.all[k]??-999)-(a.all[k]??-999)||b.all[0]-a.all[0]);
+ svg.selectAll('*').remove();svg.attr('height',D.length*RH).attr('aria-label','Net share of people who think public service news has a positive effect on life in their country, for everyone and by political leaning');
+ let hd=box.querySelector('.pb-colhd');if(!hd){hd=el('div','pb-colhd');box.prepend(hd)}
+ hd.replaceChildren(...['General','Left','Centre','Right'].map((t,i)=>{const s=el('span',null,t);s.style.cssText='left:'+(L+i*CW)+'px;width:'+CW+'px;text-align:center'+(i===k?';font-weight:600':';color:#62666e');return s}));
+ const w=svg.append('g').attr('class','w4'),xs=[0,1,2,3].map(i=>d3.scaleLinear([-50,70],[L+i*CW+36,L+(i+1)*CW-36]));
+ const row=w.selectAll('g.row').data(D).join('g').attr('class','row').attr('transform',(d,i)=>`translate(0,${i*RH})`);
+ row.append('rect').attr('width',W).attr('height',RH).style('fill','transparent');
+ row.append('g').attr('class','fl').attr('transform',`translate(0,${(RH-20)/2})`);putFlag(row.select('.fl'));
+ row.append('text').attr('x',28).attr('y',RH/2+5).style('font-size','14px').style('font-weight',600).style('fill','#222429').text(d=>d.c);
+ row.append('line').attr('x1',0).attr('x2',W).attr('y1',RH-.5).attr('y2',RH-.5).style('stroke','#dedee2');
+ row.each(function(d){const g=d3.select(this);xs.forEach((x,i)=>{const n=d.all[i],z=x(0);
+  g.append('line').attr('x1',z).attr('x2',z).attr('y1',0).attr('y2',RH).style('stroke','#dedee2');
+  if(n==null){g.append('text').attr('x',z).attr('y',RH/2+4).attr('text-anchor','middle').style('font-size','12px').style('fill','#8a8e96').style('paint-order','stroke').style('stroke','#fff').style('stroke-width',6).text('No data');return}
+  const col=n<0?'#b3261e':n>0?'#2c7a3f':'#62666e';
+  g.append('rect').attr('x',Math.min(z,x(n))).attr('y',(RH-16)/2).attr('width',Math.abs(x(n)-z)).attr('height',16).style('fill',col);
+  g.append('text').attr('x',x(n)+(n<0?-5:5)).attr('y',RH/2+5).attr('text-anchor',n<0?'end':'start').style('font-size','14px').style('font-weight',500).style('font-variant-numeric','tabular-nums').style('fill',col).text(sg(n))})});
+ w.append('line').attr('x1',L+CW).attr('x2',L+CW).attr('y1',0).attr('y2',D.length*RH).style('stroke','#222429');
+ row.on('pointermove pointerdown click',(ev,d)=>(ev.type!=='click'&&ev.pointerType==='touch')?null:show(tip,box,ev,d.c,['Everyone: '+sg(d.all[0]),...(d.all.length>1?['Left: '+sg(d.all[1]),'Centre: '+sg(d.all[2]),'Right: '+sg(d.all[3])]:['No split by political leaning published'])])).on('pointerleave',ev=>{if(ev.pointerType!=='touch')tip.style('display','none')});
+}
 dash.draw('effect',box=>{if(!rows('dnr',box))return;
+ if(box.clientWidth>=900)return effect4(box);
+ if(box.querySelector('g.w4')){box.querySelector('g.w4').remove();box.querySelector('.pb-colhd').replaceChildren(el('span',null,''))}
  const [svg,tip]=svgIn(box),W=box.clientWidth||700,wide=W>=680,k=+state.effect;
  const L=wide?270:122,RH=wide?46:42,x=d3.scaleLinear([-50,70],[L+32,W-32]),z=x(0);
  const D=Object.entries(PSM).map(([c,v])=>({c,all:v,n:v[k]})).sort((a,b)=>(b.n??-999)-(a.n??-999)||b.all[0]-a.all[0]);
