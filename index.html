@@ -48,6 +48,7 @@
 .pb-leg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mut);margin:0 0 12px}
 .pb-leg span{display:inline-flex;gap:7px;align-items:center}
 .pb-leg i{width:11px;height:11px;border-radius:50%;display:inline-block}
+@container (max-width:600px){.pb-leg1{flex-wrap:nowrap;justify-content:space-between;gap:6px;font-size:clamp(9.5px,2.85cqw,12px)}.pb-leg1 span{gap:4px;white-space:nowrap}.pb-leg1 i{width:8px;height:8px}}
 .pb-box{position:relative}
 .pb-box svg.pb-chart{display:block;width:100%;font-family:'PB Plex','IBM Plex Sans',sans-serif}
 .pb-tip{position:absolute;display:none;pointer-events:none;z-index:5;background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:0 6px 20px rgba(0,0,0,.1);border-radius:6px;padding:10px 12px;font-size:13px;width:230px;box-sizing:border-box;line-height:1.5}
@@ -145,7 +146,7 @@
 <div class="pb-stick">
 <h2>Where does funding come from?</h2>
 <div class="pb-tg" data-group="income" role="group" aria-label="Measure"><button type="button" data-v="m" aria-pressed="true">Total, € million</button><button type="button" data-v="pc" aria-pressed="false">Per inhabitant, €</button><button type="button" data-v="sh" aria-pressed="false">Mix, % of income</button></div>
-<div class="pb-leg"><span><i style="background:#002147"></i>Public funding, domestic services</span><span><i style="background:#8fabce"></i>Public funding, international services</span><span><i style="background:#d28aa8"></i>Commercial and other</span></div>
+<div class="pb-leg pb-leg1"><span><i style="background:#002147"></i>Public, domestic</span><span><i style="background:#8fabce"></i>Public, international</span><span><i style="background:#d28aa8"></i>Commercial and other</span></div>
 </div>
 <p class="pb-sub">Public funding = licence fees, levies, earmarked taxes and state or regional grants. Commercial and other = advertising, sponsorship, content sales and subsidiaries (large for the BBC). The column on the right is public funding as % of 2025 GDP (GNI* for Ireland).</p>
 <div class="pb-box" data-draw="income" data-source="countries" style="min-height:560px"></div>
