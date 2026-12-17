@@ -320,7 +320,7 @@ dash.draw('trust',box=>{const data=rows('dnr',box);if(!data)return;
  const [svg,tip]=svgIn(box),W=box.clientWidth||700,wide=W>=680,k=state.trust;
  const L=wide?270:0,GAP=wide?26:10,CW=(W-L-GAP*2)/3,RH=wide?52:70,TOP=32,BY=wide?18:38;
  const D=data.map(r=>({...r,c:r.country})).sort((a,b)=>(b[k]===''||b[k]==null?-1:+b[k])-(a[k]===''||a[k]==null?-1:+a[k]));
- const keys=[['trust_pct','Trust','#002147'],['reach_offline_pct',wide?'Offline reach':'Offline','#9e2f5e'],['reach_online_pct',wide?'Online reach':'Online','#4f7db3']];
+ const keys=[['trust_pct','Trust','#002147'],['reach_offline_pct','Offline reach','#9e2f5e'],['reach_online_pct','Online reach','#4f7db3']];
  const x=d3.scaleLinear([0,100],[0,CW-38]);
  svg.attr('height',TOP+D.length*RH).attr('aria-label','Trust, offline reach and online reach of public broadcaster news brands');
  svg.selectAll('text.hd').data(keys).join('text').attr('class','hd').attr('x',(d,i)=>L+i*(CW+GAP)).attr('y',13).style('font-size','12px').style('font-weight',500).style('fill','#222429').text(d=>d[1]);
